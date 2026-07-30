@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>🌷 涵涵的工作台</title>
+<style>
+:root{
+--bg:#0f0c1d;--bg2:#1a1530;--card:#221c3f;--pink:#ff6b9d;--purple:#a855f7;--gold:#fbbf24;--green:#34d399;--red:#f87171;--txt:#f3f0ff;--txt2:#b8b0d0;--muted:#7a7298;--bd:#3a3160;--radius:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;font-size:14px;overflow-x:hidden}
+.layout{display:flex;flex-direction:column;min-height:100vh}
+.sidebar{width:100%;position:relative;top:auto;bottom:auto;left:auto;display:flex;flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;border-bottom:1px solid var(--bd);background:var(--bg2);height:auto;flex-shrink:0}
+.sidebar .logo{display:none}
+.nav-item{display:block;text-decoration:none;color:var(--txt2);white-space:nowrap;margin-bottom:0;margin-right:6px;font-size:12px;padding:7px 12px;border-radius:8px;flex-shrink:0}
+.nav-item:hover,.nav-item.active{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff}
+.main{margin-left:0;padding:14px;max-width:100%}
+.energy{background:linear-gradient(135deg,rgba(255,107,157,.2),rgba(251,191,36,.1));border:1px solid rgba(255,107,157,.3);border-radius:14px;padding:18px;margin-bottom:16px}
+.energy .lb{font-size:10px;color:var(--gold);font-weight:700}
+.energy .qt{font-size:16px;font-weight:600;margin:6px 0}
+.energy .sub{font-size:12px;color:var(--txt2)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.card h2{font-size:16px;margin-bottom:10px;background:linear-gradient(135deg,var(--pink),var(--purple),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card h3{font-size:14px;margin:12px 0 6px}
+.task{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.task:last-child{border:none}
+.task .box{width:16px;height:16px;border-radius:4px;border:2px solid var(--bd);flex-shrink:0;margin-top:2px}
+.task .tx{flex:1;font-size:13px}
+.task .mt{font-size:10px;color:var(--muted)}
+.tag{display:inline-block;padding:1px 6px;border-radius:5px;font-size:9px;font-weight:600;margin-right:3px}
+.tp{background:rgba(255,107,157,.2);color:var(--pink)}
+.tpp{background:rgba(168,85,247,.2);color:var(--purple)}
+.tg{background:rgba(251,191,36,.2);color:var(--gold)}
+.tg2{background:rgba(52,211,153,.2);color:var(--green)}
+.script{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+.script .st{font-size:15px;font-weight:700;color:var(--gold)}
+.script .sm{font-size:10px;color:var(--muted);margin-bottom:8px}
+.script .nw{font-size:8px;background:var(--pink);color:#fff;padding:1px 5px;border-radius:3px;margin-left:4px}
+.block{margin-bottom:8px;padding:10px 12px;border-radius:8px;background:var(--bg2);border-left:3px solid var(--bd)}
+.block.op{border-left-color:var(--pink)}
+.block.bd{border-left-color:var(--purple)}
+.block.cl{border-left-color:var(--gold)}
+.block .bl{font-size:9px;font-weight:700;letter-spacing:1px;margin-bottom:3px}
+.block.op .bl{color:var(--pink)}.block.bd .bl{color:var(--purple)}.block.cl .bl{color:var(--gold)}
+.block .bt{font-size:13px;line-height:1.8}
+.block .bt strong{color:var(--gold)}
+.hot{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.hot:last-child{border:none}
+.hot .r{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.r1{background:linear-gradient(135deg,#f87171,#ef4444);color:#fff}.r2{background:linear-gradient(135deg,#fb923c,#f97316);color:#fff}.r3{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#000}.rN{background:var(--bg-card);color:var(--muted)}
+.fin{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px;margin-bottom:6px}
+.fin .v{font-size:16px;font-weight:700}.up{color:var(--red)}
+.news{padding:8px 0;border-bottom:1px solid var(--bd)}.news:last-child{border:none}
+.news .nt{font-size:12px;font-weight:600}.news .nm{font-size:10px;color:var(--muted);margin-top:2px}
+.skill{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:10px}
+.skill .sn{font-size:14px;font-weight:700}.skill .sd{font-size:12px;color:var(--txt2);margin:6px 0}.skill .ss{background:var(--bg2);border-radius:6px;padding:10px;font-size:12px;color:var(--txt2);line-height:1.7}
+.skill .ss strong{color:var(--gold)}
+.skill .ss em{color:var(--pink);font-style:normal;font-size:11px}
+.read{background:var(--bg);border-left:3px solid var(--gold);border-radius:6px;padding:10px 12px;margin:8px 0;font-size:13px;color:var(--txt);line-height:2}
+.tw{font-size:14px;font-weight:700;color:var(--gold);margin:6px 0 2px}
+.step{display:flex;gap:10px;margin-bottom:12px}
+.step .num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0}
+.step .pt{font-size:13px;font-weight:700}.step .pd{font-size:12px;color:var(--txt2)}
+.plan{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:12px}.plan:last-child{border:none}
+.plan .ph{font-weight:700;color:var(--gold);min-width:90px}
+@media(min-width:1025px){
+.layout{flex-direction:row}
+.sidebar{width:200px;position:fixed;top:0;bottom:0;left:0;display:block;overflow-y:auto;padding:18px 12px;border-right:1px solid var(--bd);border-bottom:none}
+.sidebar .logo{display:block;font-size:16px;font-weight:700;font-size:15px;margin-bottom:4px}
+.sidebar .logo small{display:block;font-size:9px;color:var(--muted);font-weight:400;margin-top:2px}
+.nav-item{white-space:normal;margin-bottom:4px;font-size:13px;padding:10px 12px}
+.main{margin-left:200px;padding:20px;max-width:760px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">🌷 涵涵的工作台<small>2026.07.30 · 30岁 · 教培离职第1月</small></div>
+<a class="nav-item active" href="#home">🏠 总览</a>
+<a class="nav-item" href="#growth">💗 情感成长</a>
+<a class="nav-item" href="#scripts">📝 口播文案</a>
+<a class="nav-item" href="#speech">🗣️ 口才练习</a>
+<a class="nav-item" href="#finance">📈 投资理财</a>
+<a class="nav-item" href="#plan">🚀 自媒体规划</a>
+<a class="nav-item" href="#profile">🪪 我的档案</a>
+<a class="nav-item" href="archive.html">📅 往期回顾</a>
+</aside>
+<main class="main">
+
+<section id="home">
+<div class="energy"><div class="lb">☀️ 今日能量语</div><div class="qt">"你不是从零开始，你是带着六年的教学经验、抗压能力和表达功底，换了一条赛道重新出发。"</div><div class="sub">被裁员不是终点。你在教培机构练出来的表达力、共情力、拆解能力，全都是做自媒体的底层能力。你只是换了个讲台。</div></div>
+<div class="card"><h2>✅ 今日任务清单</h2>
+<div class="task"><div class="box"></div><div class="tx">看3篇个人定制文案，选1篇最有感觉的</div><div class="mt"><span class="tag tp">5分钟</span></div></div>
+<div class="task"><div class="box"></div><div class="tx">大声朗读选中的文案2遍，找镜头感</div><div class="mt"><span class="tag tpp">10分钟</span></div></div>
+<div class="task"><div class="box"></div><div class="tx">用手机录一条30秒试拍（不用发，先看自己）</div><div class="mt"><span class="tag tg">10分钟</span></div></div>
+<div class="task"><div class="box"></div><div class="tx">完成今日口才练习（绕口令+朗读+即兴，见🗣️口才练习）</div><div class="mt"><span class="tag tg2">12分钟</span></div></div>
+<div class="task"><div class="box"></div><div class="tx">备忘录写下账号定位3个关键词</div><div class="mt"><span class="tag tp">10分钟</span></div></div>
+<div class="task"><div class="box"></div><div class="tx">跟老公聊聊你的规划，让他成为支持者</div><div class="mt"><span class="tag tpp">15分钟</span></div></div>
+</div>
+<div class="card"><h2>💡 你的优势盘点</h2>
+<div class="task"><div class="tx"><strong>线上教培上课</strong> → 镜头表达、口语清晰、教学感</div></div>
+<div class="task"><div class="tx"><strong>每天跟家长沟通</strong> → 懂用户心理、会说话让人听进去</div></div>
+<div class="task"><div class="tx"><strong>批改作文</strong> → 文字功底、逻辑分析</div></div>
+<div class="task"><div class="tx"><strong>高压追数据指标</strong> → 执行力强、目标导向、抗压力</div></div>
+<div class="task"><div class="tx"><strong>给学生开小灶课</strong> → 擅长讲小知识点、拆解复杂内容</div></div>
+<div class="task"><div class="tx"><strong>30岁已婚未育</strong> → 有生活阅历、话题共鸣度高</div></div>
+</div>
+</section>
+
+<section id="profile">
+<div class="card"><h2>🪪 涵涵是谁（人物档案 v2）</h2>
+<div class="block op"><div class="bl">出身</div><div class="bt">农村家庭。父母<strong>没有重男轻女</strong>，跟村里风气相反，全力托举两个女儿都读到大学毕业。</div></div>
+<div class="block bd"><div class="bl">姐姐</div><div class="bt">村里有史以来<strong>第一个大学生</strong>，是我的榜样。曾劝我换专业，我没听。</div></div>
+<div class="block cl"><div class="bl">自我要求</div><div class="bt">从小背着"不能让父母失望"的压力，觉得命运该如此，没提前想就业，选了不好就业的专业。</div></div>
+<div class="block op"><div class="bl">工作</div><div class="bt">进线上教培做<strong>语文双师辅导老师</strong>：催出勤、跟课反馈、批改作业作文；双减前轻松，双减后被压榨、追完课率/提交率/新生电访，每天排满、心累。</div></div>
+<div class="block bd"><div class="bl">被裁</div><div class="bt">今年6月底因<strong>续报</strong>被裁，不是不努力（全尽力了），但续报靠运气；工资尚可。</div></div>
+<div class="block cl"><div class="bl">现在</div><div class="bt">离职第1个月，30岁已婚未育，焦虑迷茫。<strong>最大秘密：不敢告诉农村父母被裁</strong>，每次打电话被问"上班没"都难受。只有老公知道。</div></div>
+<div class="block op"><div class="bl">夫妻现状</div><div class="bt">跟老公吵过架：他嫌我<strong>起晚、熬夜、作息乱</strong>；他急着让我找工作，还背着我跟公婆说"快干不下去了"、让家里介绍工作，公婆频繁打电话催，让我烦躁。</div></div>
+<div class="block cl"><div class="bl">目标</div><div class="bt">在家想拼自媒体：口播→涨粉→带货。但<strong>不知道能不能坚持、不知道哪个赛道适合自己</strong>。</div></div>
+</div>
+
+<div class="card"><h2>🎯 我的赛道（已选定：主赛道）</h2>
+<div class="step"><div class="num">1</div><div class="tx"><div class="pt">🥇 女性成长 / 职场逆袭口播（主赛道）</div><div class="pd">"农村女孩的自留地"。你的故事有完整弧线——农村→姐姐榜样→父母托举→选错专业→教培压榨→被裁不敢说→想翻盘。只有你能讲，别人抄不了。变现：情感共鸣涨粉→成长类带货→后期知识付费（教普通人做口播）。</div></div></div>
+<div class="step"><div class="num">2</div><div class="tx"><div class="pt">🥈 30岁已婚真实生活 vlog（钩子）</div><div class="pd">夫妻矛盾、作息乱、公婆催、不敢告诉爸妈——30岁已婚女性共同痛点，评论区会炸。注意：有分寸，落到"我在调整、在成长"，别变苦情。</div></div></div>
+<div class="step"><div class="num">3</div><div class="tx"><div class="pt">🥉 教培行业内幕（差异化）</div><div class="pd">双师模式、催数据、双减压榨——只有圈内人讲得透。讲"行业现象"即可，别泄密、别骂前公司。</div></div></div>
+<div class="block cl" style="margin-top:10px"><div class="bl">暂不做</div><div class="bt">纯带货号（没粉直接带转化低）、美妆穿搭测评（没优势红海）、理财干货号（非专业易翻车）。<strong>一句话：以"农村女孩成长逆袭口播"为主，用"30岁已婚真实生活"做钩子，用"教培内幕"做差异化——三者串起，就是独有的IP。</strong></div></div>
+</div>
+
+<div class="card"><h2>📅 今日行动（7.30 基于热点）</h2>
+<div class="task"><div class="box"></div><div class="tx"><strong>必发</strong>：选题《被裁第30天，我数了数这一个月到底做了啥》——人设主线里程碑，真实复盘，不用蹭热点</div><div class="mt"><span class="tag tp">优先</span></div></div>
+<div class="task"><div class="box"></div><div class="tx"><strong>蹭热点</strong>：选题《"不要被人当五折券用"——30岁已婚女生的清醒》——借今日热搜讲女性自我价值，主赛道强相关</div><div class="mt"><span class="tag tpp">今天</span></div></div>
+<div class="task"><div class="box"></div><div class="tx"><strong>备选</strong>：选题《30岁负债170万卖饺子翻身，我看到的不是鸡汤是逻辑》——30岁逆袭对比，走心口播</div><div class="mt"><span class="tag tg">备选</span></div></div>
+<div class="task"><div class="box"></div><div class="tx"><strong>小动作</strong>：把"拍口播"钉成新作息锚点（固定上午10点），既回应老公，也给自己秩序感</div><div class="mt"><span class="tag tg2">习惯</span></div></div>
+<div class="task"><div class="box"></div><div class="tx"><strong>心态</strong>：第30天，不跟爆款较劲——稳定发1条，比追一条100w更值钱（呼应起号心法）</div><div class="mt"><span class="tag tp">心态</span></div></div>
+</div>
+</section>
+
+<section id="growth">
+<div class="card"><h2>🌈 私房话</h2>
+<div class="block op"><div class="bl">第一</div><div class="bt">你不是无所事事，你是在蓄力。一个人从被裁到想清楚下一步，本来就需要一段空白期。你用了不到一个月就想清楚了方向，这很快了。</div></div>
+<div class="block bd"><div class="bl">第二</div><div class="bt">你老公那句"先休息"特别珍贵。很多人被裁后家人给的焦虑比安慰多。你有一个不评判你的人，这是你的底气。</div></div>
+<div class="block cl"><div class="bl">第三</div><div class="bt">你的经历就是最好的内容。被裁、不敢告诉家人、30岁已婚未育的焦虑、教培内幕——全是真实故事，最容易引发共鸣。</div></div>
+<div class="block op"><div class="bl">第四</div><div class="bt">不要怕"能不能坚持"。你在教培每天排课跟家长追数据都能扛下来，录一条口播算什么？你比自己想象的能扛多了。</div></div>
+<div class="block cl"><div class="bl">第五</div><div class="bt">先动起来。今天就用手机录第一条，哪怕30秒。第一条不需要爆款，它只需要存在。发出去那刻，你就不是"无所事事"了。</div></div>
+</div>
+</section>
+
+<section id="scripts">
+<h2 class="card" style="background:linear-gradient(135deg,var(--pink),var(--purple),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:18px;font-weight:700">📝 口播文案库（基于你的真实经历）</h2>
+
+<div class="script"><div class="st">30岁被裁员那天，我在工位上坐了两小时<span class="nw">NEW</span></div><div class="sm">约1分10秒 · 总分总 · 主题：被裁自愈</div>
+<div class="block op"><div class="bl">▶ 开场（钩子）</div><div class="bt">"30岁，已婚未育，今年6月底被公司裁员。得知消息那天，我在工位上坐了整整两个小时，脑子一片空白。如果你也正在经历失业，这条视频你一定要看完。"</div></div>
+<div class="block bd"><div class="bl">▶ 正文（分·自身经历）</div><div class="bt">我在一家线上教培机构做了好几年，工资还行，但真的很累。每天面对各种家长的问题，领导催各种数据——完课率、提交率、新生电访、上课跟课反馈，还要批改作业作文。有空的时间给学生开小灶课，时间排得满满当当。每天心累到回家不想说话。<br><br>被裁那天，第一反应不是难过，是慌。30岁，已婚未育，简历写"教培行业"，这个组合在现在的就业市场有多尴尬我知道。我怕找不到工作，更怕家里人知道。我妈那辈人觉得被裁跟被开除一样丢人，所以我没敢跟家里说，只有老公知道。<br><br>头一个星期我每天焦虑到失眠，疯狂刷招聘软件，投了几十份简历，回复寥寥。我开始怀疑自己：是不是我真的不行？<br><br>后来有一天早上醒来，我突然想通了一件事——<strong>我不是不行，我是被行业困住了。续报本来靠运气，不是我不努力。行业在收缩，跟我个人能力无关。</strong>与其在一条变窄的路上死磕，不如趁这个机会换条路试试。</div></div>
+<div class="block cl"><div class="bl">▶ 结尾（总+促关注）</div><div class="bt">所以我决定休息一段时间，调整状态，然后认真做自媒体。不是冲动，是想了很久。我在教培练出来的表达力、共情力、拆解能力，全都能用上。30岁被裁不可怕，可怕的是你觉得自己完了然后真的停下。<strong>被裁员不是被否定，是被推了一把。</strong>如果你也在经历失业，评论区留"我也是"，我们互相撑着。关注我，看我一个30岁被裁的教培人怎么从零做自媒体。</div></div>
+</div>
+
+<div class="script"><div class="st">被裁员不敢告诉家里人，只有老公知道</div><div class="sm">约1分钟 · 总分总 · 主题：情绪与秘密</div>
+<div class="block op"><div class="bl">▶ 开场（钩子）</div><div class="bt">"被裁员一个月了，我家里还不知道。只有老公知道真相。每天早上我妈发微信问'上班没'，我回'在上班'。撒谎特别难受，但我不敢说实话。为什么？这条视频告诉你。"</div></div>
+<div class="block bd"><div class="bl">▶ 正文（分·自身经历）</div><div class="bt">我妈那辈人观念里，"被裁员"约等于"你不行"。如果我说了，她第一反应肯定焦虑，然后开始出主意——"再考个编""姨妈那边有工作你去问问"。她不是坏心，但她会把我好不容易稳住的心态搅乱。<br><br>所以我只告诉了老公。他听完只说了一句："没事，先休息，想清楚了再走下一步。"就这一句，我整个人踏实了。<br><br>刚离职那段时间，我经历三个阶段。第一阶段焦虑：每天刷招聘软件，看到"35岁以下"就心慌。第二阶段释然：想通了休息也挺好，这几年我几乎没真正休息过。第三阶段迷茫：休息半个月开始觉得每天在家无所事事，刷手机追剧时间混过去心里却空。<strong>我知道不能再这样了，得找点事做。</strong></div></div>
+<div class="block cl"><div class="bl">▶ 结尾（总+促关注）</div><div class="bt">如果你也正处在"被裁了不敢说"的阶段，我想告诉你：<strong>你不需要跟所有人解释，你需要的是找到一个能托住你的人。</strong>可以是老公、闺蜜、任何不评判你的人。先稳住心态，再想下一步。至于家里人，等你准备好了再说也不迟。如果你也有不敢告诉家人的秘密，点个赞让我知道我不是一个人。关注我，下期聊聊我决定做自媒体那天怎么跟老公摊牌的。</div></div>
+</div>
+
+<div class="script"><div class="st">从教培老师到做自媒体，我觉得没跨多远</div><div class="sm">约1分05秒 · 总分总 · 主题：转型底气</div>
+<div class="block op"><div class="bl">▶ 开场（钩子）</div><div class="bt">"我做了一个决定：被裁员之后不找工作了，全职做自媒体。很多人觉得我疯了，30岁已婚未育不赶紧找稳定工作去做自媒体？但我想了想，发现自己做的事其实没怎么变。"</div></div>
+<div class="block bd"><div class="bl">▶ 正文（分·自身经历）</div><div class="bt">我在教培做了好几年，每天干的是什么？对着屏幕讲课、跟家长沟通、把复杂知识点拆成学生能听懂的话、批改作文给反馈、追完课率提交率各种数据。说白了就是<strong>表达+沟通+拆解+追结果</strong>。<br><br>现在做自媒体要干的是什么？对着镜头说话、跟粉丝互动、把复杂内容拆成观众看懂的短视频、看数据优化内容。你发现了吗？<strong>核心能力几乎一模一样。</strong><br><br>我以前给学生开小灶课，讲一个知识点讲得特别透，学生说"老师你讲得比正式课还好"。那我为什么不能放到短视频里？我以前批改作文，一篇能看出结构问题逻辑漏洞——这不就是做内容选题的能力吗？<br><br>唯一不同的是，以前讲给几十个学生听，现在讲给几千几万人。讲台变了，讲课的人没变。当然我也清楚风险：没有稳定收入，前期可能几个月没起色。所以规划是：<strong>先从口播做起涨粉丝，再接带货变现。</strong>不急，先把基本功练好。</div></div>
+<div class="block cl"><div class="bl">▶ 结尾（总+促关注）</div><div class="bt">如果你问我"30岁被裁去做自媒体怕不怕"，我怕。但我更怕十年后回过头，发现自己一辈子帮别人追数据，从没为自己追过一次。<strong>以前我是帮公司讲课，现在我要为自己讲课。</strong>如果你想转行做自媒体不敢迈出第一步，评论区扣"我想试试"，我下期出"零基础做口播第一周怎么安排"。关注我，看我一个教培老师怎么转型，咱们一起走。</div></div>
+</div>
+</section>
+
+<section id="speech">
+<div class="card"><h2>🗣️ 每日口才练习（今天 7.30 · 约12分钟 · 直接照着练）</h2>
+
+<div class="skill"><div class="sn">① 气息热身（2分钟）</div><div class="sd">口播不喘、不抖，全靠底气。</div>
+<div class="ss"><strong>腹式呼吸：</strong>手放肚脐上，<u>吸气4秒</u>（肚子鼓起）→ <u>屏住4秒</u> → <u>呼气6秒</u>（肚子收回），重复5轮。<br>
+<strong>发"si"长音：</strong>深吸一口气，牙齿微闭发"咝——"，尽量拖长、尽量稳，目标30秒不断。这是录口播前的必做热身。</div></div>
+
+<div class="skill"><div class="sn">② 绕口令·练嘴皮（3分钟）</div><div class="sd">先慢后快，咬字清楚了再加速。</div>
+<div class="ss"><div class="tw">1. 哥挎瓜筐</div>哥挎瓜筐过宽沟，赶快过沟看怪狗；光看怪狗瓜筐扣，瓜滚筐空哥怪狗。<em>（慢念5遍 → 快念3遍）</em><br>
+<div class="tw">2. 板凳与扁担</div>板凳宽，扁担长，扁担想绑在板凳上；板凳不让扁担绑在板凳上，扁担偏要绑在板凳上。<em>（b/p 不分专练）</em><br>
+<div class="tw">3. 红凤凰</div>红凤凰，粉凤凰，红粉凤凰，粉红凤凰，黄凤凰。<em>（f/h 不分专练）</em><br>
+<em>每周换3条循环练，咬字越来越清楚。</em></div></div>
+
+<div class="skill"><div class="sn">③ 朗读训练（3分钟）</div><div class="sd">直接用你自己的真实经历练，一举两得。</div>
+<div class="ss">下面这段照着读，<strong>逗号停半拍、句号停一拍</strong>，读到「▲」处加重语气、放慢：<div class="read">今天刷到一条热搜——「不要被人当五折券用」。▲我盯着看了好久。／30岁这年我才真正明白：▲你把自己标多少钱，别人才敢按多少对你。</div>
+<em>读3遍，第3遍录下来听，找"最像在跟朋友说话"的那一遍。</em></div></div>
+
+<div class="skill"><div class="sn">④ 重音与停连（2分钟）</div><div class="sd">同一句话，重音不同，意思完全不同。</div>
+<div class="ss">用不同重音念这句话，体会区别：<br>
+<strong>"我不是被裁，我是换了个讲台。"</strong><br>
+→ 重音在「不是」：强调身份没丢；<br>
+→ 重音在「换」：强调是主动选择；<br>
+→ 重音在「讲台」：强调能力复用。<br>
+<em>练法：每遍换一个重音，录下来对比，挑最有力量那个用在视频里。</em></div></div>
+
+<div class="skill"><div class="sn">⑤ 即兴表达（2分钟）</div><div class="sd">面对镜头不卡壳，靠天天练。</div>
+<div class="ss">用 <strong>PREP结构</strong>（观点 → 原因 → 例子 → 回扣），抽1个话题即兴说40秒：<br>
+🅰 「30岁已婚女生，怎么守住自己的价值？」→ 开头句：<em>"热搜说'别被人当五折券用'，我觉得对女生尤其如此，因为……"</em><br>
+🅱 「被裁后第一次面试，该不该说真实离职原因？」→ 开头句：<em>"我会分情况说，理由是……"</em><br>
+🅲 「看到'30岁负债170万卖饺子翻身'，你什么感受？」→ 开头句：<em>"我没觉得鸡汤，反而看到三个逻辑……"</em></div></div>
+
+<div class="skill"><div class="sn">⑥ 录回放复盘（1分钟）</div><div class="sd">进步最快的捷径。</div>
+<div class="ss">录一段30秒即兴 → 回放自查：<br>
+☐ 开头3秒有没有钩子？☐ 有没有"嗯、那个"口头禅？☐ 语速是不是太快？☐ 重音清不清楚？<br>
+<em>找到1个最想改的问题，明天专攻它。</em></div></div>
+
+<div class="skill"><div class="sn">💡 给涵涵的提醒</div><div class="sd">口才是口播的地基，地基稳了，镜头前才不慌。</div>
+<div class="ss">这6步<strong>每天10分钟</strong>就够。不用一次全做满，但<strong>绕口令和朗读至少天天练</strong>——你教培练出来的底子好，坚持两周镜头感会明显不一样。练完在备忘录打个勾，明天继续换新题包。</div></div>
+
+</div>
+</section>
+
+<section id="finance">
+<div class="card"><h2>📈 投资理财看板（2026.07.30）</h2>
+<div class="fin"><div><div style="font-size:11px;color:var(--muted)">上证指数</div><div class="v">3804.69</div></div><div style="color:var(--green)">📉 -0.62%</div></div>
+<div class="fin"><div><div style="font-size:11px;color:var(--muted)">深证成指</div><div class="v">13285.80</div></div><div style="color:var(--green)">📉 -2.73%</div></div>
+<div class="fin"><div><div style="font-size:11px;color:var(--muted)">两市成交</div><div class="v">2.31万亿</div></div><div style="color:var(--green)">放量2725亿</div></div>
+<h3>📰 今日要闻</h3>
+<div class="news"><div class="nt">美联储宣布维持利率不变——流动性预期落地，黄金/债市受关注</div><div class="nm">微博热搜·7.30</div></div>
+<div class="news"><div class="nt">A股全线调整：上证-0.62% 深证-2.73%，科技退潮、消费扛旗</div><div class="nm">收盘快讯·7.30</div></div>
+<div class="news"><div class="nt">"不要被人当五折券用"登热搜——女性自我价值话题爆了，可做口播</div><div class="nm">微博热搜·7.30</div></div>
+<div class="news"><div class="nt">30岁负债170万卖饺子翻身——普通人逆袭叙事共鸣强</div><div class="nm">微博热搜·7.30</div></div>
+<div class="news"><div class="nt">胖东来直饮水成免费取水点——信任经济再出圈</div><div class="nm">微博热搜·7.30</div></div>
+<h3>💡 理财小贴士</h3>
+<div class="block cl"><div class="bt"><strong style="color:var(--gold)">热搜≠操作指令。</strong>做完功课再说。赚你看得懂的钱。</div></div>
+<div class="block op"><div class="bt"><strong style="color:var(--pink)">先存后投。</strong>3个月应急金→还清负债→再投资。</div></div>
+<div class="block" style="border-left-color:var(--green)"><div class="bt"><strong style="color:var(--green)">情绪稳定是女生的投资超能力。</strong></div></div>
+</div>
+</section>
+
+<section id="plan">
+<div class="card"><h2>🚀 自媒体起步规划</h2>
+<div class="step"><div class="num">1</div><div><div class="pt">第1-2周 · 破冰期</div><div class="pd">每天录1条30秒-1分钟口播，不求完美只求发出，克服镜头恐惧</div></div></div>
+<div class="step"><div class="num">2</div><div><div class="pt">第3-4周 · 找方向</div><div class="pd">看3个对标账号拆10条爆款，找到内容方向（情感/职场/女性成长）</div></div></div>
+<div class="step"><div class="num">3</div><div><div class="pt">第2月 · 涨粉期</div><div class="pd">每天发1条，追完播率和互动率，优化开头钩子和结尾引导</div></div></div>
+<div class="step"><div class="num">4</div><div><div class="pt">第3月 · 变现准备</div><div class="pd">粉丝过千研究带货方向，选品匹配受众（女性成长/教育/生活）</div></div></div>
+<div class="step"><div class="num">5</div><div><div class="pt">第4-6月 · 变现期</div><div class="pd">接星图广告、开始带货，有稳定收入后考虑直播</div></div></div>
+<div class="block" style="border-left-color:var(--gold)"><div class="bt"><strong style="color:var(--gold)">核心原则：先有量再有质。先发出去再优化。前30条视频不要看数据，只看有没有发。</strong></div></div>
+</div>
+
+<div class="card"><h2>📌 起号心法（@十一口方法论 · 涵涵落地版）</h2>
+<div class="block op"><div class="bl">① 先立人设，再谈选题</div><div class="bt">你的人设就是：<strong>30岁被裁的教培老师，正用口播重新出发</strong>。每条视频<strong>前3秒先亮身份</strong>，别让用户猜你是谁。</div></div>
+<div class="block bd"><div class="bl">② 避开"成果型思维"陷阱</div><div class="bt">别只晒结果（"我涨粉了/赚到了"），用户看完觉得"关我啥事"就不会关注。改做<strong>过程型·陪伴型</strong>内容：讲你正在经历的、你的纠结和复盘，让人"陪你走"。你"被裁第28天"这种就是对的。</div></div>
+<div class="block cl"><div class="bl">③ 真实经历自述 &gt; 空洞说教</div><div class="bt">每条一个<strong>具体小故事</strong>：被裁不敢告诉父母、跟老公吵作息、婆家催找工作。故事越具体越有人味，比讲大道理涨粉快。</div></div>
+<div class="block" style="border-left-color:var(--green)"><div class="bl">④ 选题抓"普通人共鸣"</div><div class="bt">30岁焦虑／被裁／婚姻沟通／原生家庭／搞钱。热点要<strong>"借"不要"跟"</strong>——用你的真实身份去蹭，不硬追虚热点。</div></div>
+<div class="block" style="border-left-color:var(--gold)"><div class="bl">⑤ 细水长流 &gt; 单一爆款</div><div class="bt">稳定更新比追一条100w爆款重要。<strong>别因一条没火就停</strong>。前30条不看数据，只看发没发（和你规划的核心原则一致）。</div></div>
+<div class="block op"><div class="bl">⑥ 前3秒钩子是命</div><div class="bt">开头直接抛<strong>冲突／反常识／扎心提问</strong>，绝不铺垫。例："被裁第28天，我终于敢承认……"就比"大家好今天聊职场"强10倍。</div></div>
+</div>
+</section>
+
+</main>
+</div>
+</body>
+</html>
